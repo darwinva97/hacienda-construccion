@@ -4,7 +4,7 @@ export interface Props {
   description?: string;
 }
 
-const { title, description = 'Hacienda Construccion — empresa peruana con 25 años de oficio en construcción, restauración y remodelación de casas con identidad.' } = Astro.props;
+const { title, description = 'H11 Arquitectura — empresa peruana con 25 años de oficio en construcción, restauración y remodelación de casas con identidad.' } = Astro.props;
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const nav = [
@@ -15,8 +15,8 @@ const nav = [
   { href: '/contacto', label: 'Contacto' },
 ];
 
-const whatsappText = encodeURIComponent('Hola Hacienda Construcción, me gustaría conversar sobre un proyecto.');
-const whatsappHref = `https://wa.me/51999888777?text=${whatsappText}`;
+const whatsappText = encodeURIComponent('Hola H11 Arquitectura, me gustaría conversar sobre un proyecto.');
+const whatsappHref = `https://wa.me/5212226762055?text=${whatsappText}`;
 ---
 <!doctype html>
 <html lang="es">
@@ -35,7 +35,7 @@ const whatsappHref = `https://wa.me/51999888777?text=${whatsappText}`;
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand" aria-label="Hacienda Construcción — inicio">
+      <a href="/" class="brand" aria-label="H11 Arquitectura — inicio">
         <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
           <path d="M8 40 V24 a16 16 0 0 1 32 0 V40" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
           <line x1="8" y1="40" x2="40" y2="40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -43,7 +43,7 @@ const whatsappHref = `https://wa.me/51999888777?text=${whatsappText}`;
           <circle cx="24" cy="22" r="1.6" fill="currentColor"/>
         </svg>
         <span class="brand-text">
-          <span class="brand-name">Hacienda Construcción</span>
+          <span class="brand-name">H11 Arquitectura</span>
           <span class="brand-tag">Lima · Est. MM</span>
         </span>
       </a>
@@ -79,7 +79,7 @@ const whatsappHref = `https://wa.me/51999888777?text=${whatsappText}`;
             <line x1="8" y1="40" x2="40" y2="40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             <line x1="24" y1="20" x2="24" y2="40" stroke="currentColor" stroke-width="1.4"/>
           </svg>
-          <p class="footer-name">Hacienda Construcción</p>
+          <p class="footer-name">H11 Arquitectura</p>
           <p class="footer-tagline"><em>Casas con historia, construidas con oficio.</em></p>
           <p class="footer-est">Estudio fundado en el año MM<br/>Lima, Perú</p>
         </div>
@@ -87,7 +87,7 @@ const whatsappHref = `https://wa.me/51999888777?text=${whatsappText}`;
         <div class="footer-col">
           <h4>Estudio</h4>
           <p>Av. Pardo 415<br/>Miraflores, Lima 15074<br/>Perú</p>
-          <p><a href="tel:+51999888777">+51 999 888 777</a><br/><a href="mailto:hola@hacienda-construccion.pe">hola@hacienda-construccion.pe</a></p>
+          <p><a href="tel:+5212226762055">+52 1 222 676 2055</a><br/><a href="mailto:hola@hacienda-construccion.pe">hola@hacienda-construccion.pe</a></p>
         </div>
 
         <div class="footer-col">
@@ -108,7 +108,7 @@ const whatsappHref = `https://wa.me/51999888777?text=${whatsappText}`;
       </div>
 
       <div class="footer-baseline">
-        <p>© 2026 Hacienda Construcción · Construyendo con oficio desde 2000 · Lima, Perú</p>
+        <p>© 2026 H11 Arquitectura · Construyendo con oficio desde 2000 · Lima, Perú</p>
         <p class="footer-rcc">RUC ficticio 20-XXXXXXXX-1 · Reg. CIP-AP</p>
       </div>
     </div>

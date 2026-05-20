@@ -1,6 +1,6 @@
-# Hacienda Construcción
+# H11 Arquitectura
 
-Sitio estático multi-ruta de Hacienda Construcción — empresa peruana con 25 años de oficio en construcción, restauración patrimonial y remodelación de casas con identidad.
+Sitio estático multi-ruta de H11 Arquitectura — empresa peruana con 25 años de oficio en construcción, restauración patrimonial y remodelación de casas con identidad.
 
 ## Stack
 
@@ -31,4 +31,4 @@ Cloudflare Pages — `hacienda-construccion.pages.dev`.
 
 ---
 
-© 2026 Hacienda Construcción · Construyendo con oficio desde 2000 · Lima, Perú
+© 2026 H11 Arquitectura · Construyendo con oficio desde 2000 · Lima, Perú
