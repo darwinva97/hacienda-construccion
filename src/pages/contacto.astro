@@ -1,0 +1,406 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const whatsappText = encodeURIComponent('Hola Hacienda Construcción, me gustaría conversar sobre un proyecto.');
+const whatsappHref = `https://wa.me/51999888777?text=${whatsappText}`;
+---
+
+<Layout title="Contacto · Hacienda Construcción" description="Visítanos en Miraflores, escríbenos por WhatsApp o agenda una visita técnica gratuita en Lima y alrededores.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Contacto</span>
+      <h1>Conversemos<br/><em>un proyecto.</em></h1>
+      <p class="lede">
+        La primera visita técnica es sin costo y sin compromiso. Coordinamos en Lima, Callao y, para proyectos especiales, en provincia. Escríbenos por el canal que te quede más cómodo.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contacto-grid">
+        <article class="contacto-card">
+          <span class="contacto-roman">I</span>
+          <h3>Estudio principal</h3>
+          <p class="contacto-line">
+            Av. Pardo 415, of. 302<br/>
+            Miraflores, Lima 15074<br/>
+            Perú
+          </p>
+          <p class="contacto-small">A dos cuadras del Parque Kennedy. Estacionamiento gratuito para visitas con cita previa.</p>
+        </article>
+
+        <article class="contacto-card">
+          <span class="contacto-roman">II</span>
+          <h3>Horario de atención</h3>
+          <p class="contacto-line">
+            Lunes a viernes · 9:00 — 18:30<br/>
+            Sábados · 10:00 — 14:00 (con cita)<br/>
+            Domingos · Cerrado
+          </p>
+          <p class="contacto-small">Las visitas a obra se coordinan dentro del horario laboral. Para emergencias en obras vigentes, contamos con línea directa.</p>
+        </article>
+
+        <article class="contacto-card">
+          <span class="contacto-roman">III</span>
+          <h3>Canales directos</h3>
+          <p class="contacto-line">
+            <a href="tel:+51999888777">+51 999 888 777</a><br/>
+            <a href="mailto:hola@hacienda-construccion.pe">hola@hacienda-construccion.pe</a><br/>
+            <a href="mailto:obras@hacienda-construccion.pe">obras@hacienda-construccion.pe</a>
+          </p>
+          <p class="contacto-small">Respondemos correo en menos de 24 horas hábiles. WhatsApp suele ser el canal más ágil.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-whatsapp">
+    <div class="container">
+      <div class="whatsapp-block">
+        <div>
+          <span class="eyebrow">El canal más rápido</span>
+          <h2><em>Conversemos</em><br/>por WhatsApp.</h2>
+          <p>
+            Atendemos personalmente, en horario laboral. Cuéntanos qué tienes en mente, envíanos fotos del lugar y, si lo necesitas, agendamos una visita técnica para esta misma semana.
+          </p>
+          <a href={whatsappHref} class="btn btn-whatsapp" target="_blank" rel="noopener">
+            <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.42 3 4.04 8.38 4.04 15a11.9 11.9 0 0 0 1.63 6.02L4 29l8.18-2.14A12 12 0 0 0 28.04 15c0-6.62-5.38-12-12-12Zm5.62 14.46c-.3-.16-1.8-.9-2.08-1-.28-.1-.48-.16-.68.16-.2.3-.78.98-.96 1.18-.18.2-.36.22-.66.08-.3-.14-1.28-.48-2.44-1.5-.9-.8-1.5-1.8-1.68-2.1-.18-.3-.02-.46.14-.6.14-.14.3-.36.46-.54.16-.18.2-.3.3-.5.1-.2.06-.38-.02-.54-.08-.16-.68-1.66-.94-2.28-.24-.6-.5-.5-.68-.52h-.58c-.2 0-.52.08-.8.38-.28.3-1.06 1.04-1.06 2.54s1.08 2.94 1.24 3.14c.16.2 2.14 3.26 5.18 4.58.72.32 1.28.5 1.72.66.72.22 1.38.2 1.9.12.58-.08 1.8-.74 2.06-1.46.26-.72.26-1.34.18-1.46-.08-.12-.28-.2-.58-.34Z"/></svg>
+            Escribir al +51 999 888 777
+          </a>
+          <p class="contacto-small">Horario WhatsApp: lunes a sábado, 8:00 — 20:00. Fuera de horario, dejamos respuesta a primera hora del día siguiente.</p>
+        </div>
+        <div class="whatsapp-mock" aria-hidden="true">
+          <div class="chat">
+            <div class="chat-msg in">Buenos días, estoy interesado en remodelar mi casa en Surco.</div>
+            <div class="chat-msg out">¡Hola! Con gusto le conversamos. ¿Le viene bien una visita esta semana? Sin costo.</div>
+            <div class="chat-msg in">Sí, perfecto. El jueves por la tarde podría.</div>
+            <div class="chat-msg out">Listo, le confirmo el horario. Si gusta, envíenos algunas fotos del lugar mientras tanto.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-formulario">
+    <div class="container section-narrow">
+      <div class="section-head">
+        <span class="eyebrow">Formulario de contacto</span>
+        <h2><em>Cuéntanos</em> tu proyecto.</h2>
+        <p>Si prefieres escribirnos por aquí, completa el formulario y nos comunicaremos contigo. Los campos con asterisco son los esenciales.</p>
+      </div>
+
+      <form class="form" action="https://formsubmit.co/hola@hacienda-construccion.pe" method="post">
+        <div class="form-row">
+          <label>
+            <span class="form-label">Nombre completo *</span>
+            <input type="text" name="nombre" required />
+          </label>
+          <label>
+            <span class="form-label">Teléfono *</span>
+            <input type="tel" name="telefono" required />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            <span class="form-label">Correo electrónico *</span>
+            <input type="email" name="email" required />
+          </label>
+          <label>
+            <span class="form-label">Distrito / Ubicación</span>
+            <input type="text" name="ubicacion" />
+          </label>
+        </div>
+
+        <label class="form-block">
+          <span class="form-label">Tipo de proyecto *</span>
+          <select name="proyecto" required>
+            <option value="">Selecciona una opción</option>
+            <option>Construcción de casa nueva</option>
+            <option>Restauración patrimonial</option>
+            <option>Remodelación integral</option>
+            <option>Ampliación o segundo piso</option>
+            <option>Acabados artesanales</option>
+            <option>Consultoría / Peritaje</option>
+            <option>Otro</option>
+          </select>
+        </label>
+
+        <label class="form-block">
+          <span class="form-label">Cuéntanos brevemente *</span>
+          <textarea name="mensaje" rows="5" required placeholder="Antigüedad de la casa, m², qué te gustaría intervenir, plazos, presupuesto referencial…"></textarea>
+        </label>
+
+        <div class="form-bottom">
+          <p class="form-fineprint">Al enviar, aceptas que te contactemos por correo, teléfono o WhatsApp respecto a este proyecto. No compartimos tu información con terceros.</p>
+          <button type="submit" class="btn">Enviar mensaje</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    padding: clamp(72px, 9vw, 120px) 0 clamp(40px, 6vw, 64px);
+  }
+
+  .page-hero h1 {
+    margin: 22px 0 22px;
+  }
+
+  .page-hero em {
+    color: var(--primary-deep);
+    font-weight: 300;
+  }
+
+  .contacto-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .contacto-card {
+    background: var(--bg-warm);
+    border: 1px solid var(--line-soft);
+    padding: 40px 32px;
+    position: relative;
+  }
+
+  .contacto-card::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--line-soft);
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  .contacto-roman {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+    margin-bottom: 18px;
+    letter-spacing: 0.06em;
+  }
+
+  .contacto-card h3 {
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.35rem;
+    color: var(--wood);
+    margin-bottom: 18px;
+  }
+
+  .contacto-line {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+
+  .contacto-line a {
+    color: var(--primary-deep);
+    border-bottom: 1px solid transparent;
+  }
+
+  .contacto-line a:hover {
+    border-color: var(--primary-deep);
+  }
+
+  .contacto-small {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .section-whatsapp {
+    background: linear-gradient(180deg, transparent, rgba(94, 109, 62, 0.06), transparent);
+  }
+
+  .whatsapp-block {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .whatsapp-block h2 {
+    font-style: normal;
+    margin: 18px 0 18px;
+  }
+
+  .whatsapp-block h2 em {
+    font-style: italic;
+    color: var(--primary-deep);
+    font-weight: 300;
+  }
+
+  .btn-whatsapp {
+    background: var(--whatsapp);
+    border-color: var(--whatsapp);
+    color: #fff;
+    margin-top: 12px;
+  }
+
+  .btn-whatsapp:hover {
+    background: #1ebe5a;
+    border-color: #1ebe5a;
+    color: #fff;
+  }
+
+  .whatsapp-block .contacto-small {
+    margin-top: 18px;
+  }
+
+  .whatsapp-mock {
+    border: 1px solid var(--line);
+    padding: 6px;
+    background: var(--bg-warm);
+    position: relative;
+  }
+
+  .whatsapp-mock::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--line-soft);
+    pointer-events: none;
+  }
+
+  .chat {
+    padding: 28px 24px;
+    display: grid;
+    gap: 12px;
+    background: var(--bg);
+  }
+
+  .chat-msg {
+    max-width: 80%;
+    padding: 12px 16px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    border-radius: 14px;
+    position: relative;
+  }
+
+  .chat-msg.in {
+    background: var(--bg-warm);
+    border: 1px solid var(--line-soft);
+    color: var(--ink);
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+    justify-self: start;
+  }
+
+  .chat-msg.out {
+    background: #d9f5dc;
+    border: 1px solid #b3e5b8;
+    color: #1b3b22;
+    border-bottom-right-radius: 4px;
+    align-self: flex-end;
+    justify-self: end;
+  }
+
+  .form {
+    border: 1px solid var(--line);
+    padding: 40px 36px;
+    background: var(--bg-warm);
+    position: relative;
+  }
+
+  .form::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid var(--line-soft);
+    pointer-events: none;
+    opacity: 0.55;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .form-block {
+    display: block;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .form-label {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .form input,
+  .form select,
+  .form textarea {
+    width: 100%;
+    padding: 12px 0 10px;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--text);
+    transition: border-color .2s;
+  }
+
+  .form input:focus,
+  .form select:focus,
+  .form textarea:focus {
+    outline: none;
+    border-bottom-color: var(--primary);
+  }
+
+  .form textarea {
+    resize: vertical;
+    font-family: var(--serif);
+    line-height: 1.55;
+  }
+
+  .form-bottom {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 28px;
+    align-items: center;
+    margin-top: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .form-fineprint {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .form-bottom .btn {
+    justify-self: end;
+  }
+
+  @media (max-width: 880px) {
+    .contacto-grid { grid-template-columns: 1fr; }
+    .whatsapp-block { grid-template-columns: 1fr; gap: 36px; }
+    .form-row { grid-template-columns: 1fr; gap: 18px; }
+    .form-bottom { grid-template-columns: 1fr; }
+    .form-bottom .btn { justify-self: start; }
+  }
+</style>

@@ -1,0 +1,345 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const proyectos = [
+  {
+    title: 'Casona Barranco 1923',
+    location: 'Barranco, Lima',
+    year: '1923',
+    interv: '2022',
+    m2: '480',
+    desc: 'Restauración integral de casona republicana con balcones de madera y patio central. Se recuperó la quincha original y se incorporaron instalaciones contemporáneas con sensibilidad.',
+    tag: 'Restauración patrimonial',
+    palette: 'terracota',
+  },
+  {
+    title: 'Quinta del Olivar',
+    location: 'San Isidro, Lima',
+    year: '1948',
+    interv: '2023',
+    m2: '620',
+    desc: 'Renovación de quinta familiar con tres ambientes principales reorganizados. Pisos de baldosa hidráulica originales restaurados pieza por pieza.',
+    tag: 'Remodelación integral',
+    palette: 'oliva',
+  },
+  {
+    title: 'Hacienda Cieneguilla',
+    location: 'Cieneguilla, Lima',
+    year: '1890',
+    interv: '2020 – 2021',
+    m2: '1240',
+    desc: 'Recuperación de casa de hacienda con muros de adobe y techos de carrizo. Trabajo coordinado con el Ministerio de Cultura por su valor histórico documentado.',
+    tag: 'Patrimonio · Adobe',
+    palette: 'madera',
+  },
+  {
+    title: 'Casa de adobe — Cusco',
+    location: 'San Blas, Cusco',
+    year: '1810',
+    interv: '2024',
+    m2: '210',
+    desc: 'Reforzamiento estructural y restauración de casa colonial cusqueña. Mantuvimos vigas originales de aliso y se replanteó techo de teja con encañado tradicional.',
+    tag: 'Restauración colonial',
+    palette: 'ocre',
+  },
+  {
+    title: 'Residencia Surco — Obra nueva',
+    location: 'Santiago de Surco, Lima',
+    year: '—',
+    interv: '2023',
+    m2: '380',
+    desc: 'Casa nueva sobre terreno propio. Lenguaje contemporáneo con guiños a la arquitectura colonial costera: portal de ingreso, ventanas profundas, pisos de microcemento color cal.',
+    tag: 'Obra nueva',
+    palette: 'cal',
+  },
+  {
+    title: 'Casa El Olivar 1962',
+    location: 'San Isidro, Lima',
+    year: '1962',
+    interv: '2021',
+    m2: '290',
+    desc: 'Modernización respetuosa de casa moderna peruana. Se ampliaron los vanos hacia el jardín y se sustituyeron acabados sin tocar la planta original.',
+    tag: 'Remodelación',
+    palette: 'terracota',
+  },
+  {
+    title: 'Quinta La Punta',
+    location: 'La Punta, Callao',
+    year: '1936',
+    interv: '2022',
+    m2: '340',
+    desc: 'Restauración de quinta frente al mar con desafío de salinidad. Recuperamos rejería forjada, vitrales originales y aplicamos protectivos marinos en madera.',
+    tag: 'Patrimonio costero',
+    palette: 'oliva',
+  },
+  {
+    title: 'Ampliación Casa Pueblo Libre',
+    location: 'Pueblo Libre, Lima',
+    year: '1955',
+    interv: '2024',
+    m2: '180',
+    desc: 'Segundo piso sobre casa moderna. Estudio de cargas, refuerzo en columnas y diseño contemporáneo que dialoga con la planta original sin imitarla.',
+    tag: 'Ampliación',
+    palette: 'madera',
+  },
+];
+
+const palettes: Record<string, { from: string; via: string; to: string; ink: string }> = {
+  terracota: { from: '#c08a2e', via: '#a3502c', to: '#7e3d20', ink: '#f5efe2' },
+  oliva: { from: '#8a9166', via: '#5e6d3e', to: '#3d4a25', ink: '#f5efe2' },
+  madera: { from: '#7a4a26', via: '#5a3416', to: '#3d2410', ink: '#f5efe2' },
+  ocre: { from: '#d9a85a', via: '#c08a2e', to: '#8c5e1a', ink: '#2d1f14' },
+  cal: { from: '#f5efe2', via: '#ddccaa', to: '#bfa97a', ink: '#3d2410' },
+};
+---
+
+<Layout title="Proyectos · Hacienda Construcción" description="Una selección de obras: casonas restauradas, casas nuevas y remodelaciones en Lima, Cusco y los valles. 25 años de bitácora.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Bitácora</span>
+      <h1>Una selección<br/><em>de obras recientes.</em></h1>
+      <p class="lede">
+        Estos son ocho de los proyectos que nos han ocupado los últimos años. Cada uno con su historia, sus tropiezos y, al final, su entrega. Una casa nunca se parece a otra.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="proyectos-grid">
+        {proyectos.map((p, i) => {
+          const pal = palettes[p.palette];
+          return (
+            <article class="proyecto-card">
+              <div class="proyecto-media" aria-hidden="true" style={`background: linear-gradient(160deg, ${pal.from}, ${pal.via} 55%, ${pal.to});`}>
+                <svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice">
+                  <g opacity="0.32" stroke={pal.ink} fill="none" stroke-width="1">
+                    <path d="M40 220 V140 a40 40 0 0 1 80 0 V220 Z" />
+                    <path d="M150 220 V140 a40 40 0 0 1 80 0 V220 Z" />
+                    <path d="M260 220 V140 a40 40 0 0 1 80 0 V220 Z" />
+                    <line x1="0" y1="240" x2="400" y2="240"/>
+                    <line x1="0" y1="246" x2="400" y2="246" stroke-opacity="0.5"/>
+                  </g>
+                  <g opacity="0.18" fill={pal.ink}>
+                    <circle cx="80" cy="160" r="3"/>
+                    <circle cx="190" cy="160" r="3"/>
+                    <circle cx="300" cy="160" r="3"/>
+                  </g>
+                </svg>
+                <span class="proyecto-tag" style={`color: ${pal.ink};`}>{p.tag}</span>
+              </div>
+              <div class="proyecto-body">
+                <div class="proyecto-meta-top">
+                  <span class="proyecto-num">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="proyecto-location">{p.location}</span>
+                </div>
+                <h3>{p.title}</h3>
+                <p>{p.desc}</p>
+                <dl class="proyecto-data">
+                  <div>
+                    <dt>Año original</dt>
+                    <dd>{p.year}</dd>
+                  </div>
+                  <div>
+                    <dt>Intervención</dt>
+                    <dd>{p.interv}</dd>
+                  </div>
+                  <div>
+                    <dt>Área (m²)</dt>
+                    <dd>{p.m2}</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-bottom-cta">
+    <div class="container section-narrow">
+      <div class="bottom-cta">
+        <span class="eyebrow">Cada obra es distinta</span>
+        <h2><em>¿Quieres ver alguno en persona?</em></h2>
+        <p>Coordinamos visitas a obras terminadas (con permiso del propietario) y a obras en curso. Es la mejor manera de conocer cómo trabajamos.</p>
+        <a href="/contacto" class="btn">Agendar visita</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    padding: clamp(72px, 9vw, 120px) 0 clamp(40px, 6vw, 64px);
+  }
+
+  .page-hero h1 {
+    margin: 22px 0 22px;
+  }
+
+  .page-hero em {
+    color: var(--primary-deep);
+    font-weight: 300;
+  }
+
+  .proyectos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 56px 40px;
+  }
+
+  .proyecto-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .proyecto-media {
+    aspect-ratio: 4 / 2.8;
+    border-radius: 200px 200px 4px 4px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-warm);
+  }
+
+  .proyecto-media svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+
+  .proyecto-media::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 192px 192px 2px 2px;
+    border: 1px solid rgba(245, 239, 226, 0.3);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .proyecto-tag {
+    position: absolute;
+    top: 18px;
+    left: 24px;
+    z-index: 3;
+    font-size: 0.66rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 6px 10px;
+    background: rgba(45, 31, 20, 0.35);
+    backdrop-filter: blur(2px);
+  }
+
+  .proyecto-body {
+    padding-top: 24px;
+  }
+
+  .proyecto-meta-top {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-bottom: 10px;
+  }
+
+  .proyecto-num {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .proyecto-location {
+    font-size: 0.72rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .proyecto-body h3 {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: var(--wood);
+    font-size: 1.55rem;
+  }
+
+  .proyecto-body p {
+    font-size: 0.95rem;
+    margin-bottom: 22px;
+  }
+
+  .proyecto-data {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    border-top: 1px solid var(--line-soft);
+    padding-top: 18px;
+    margin: 0;
+  }
+
+  .proyecto-data dt {
+    font-size: 0.64rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .proyecto-data dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+
+  .section-bottom-cta {
+    text-align: center;
+    background: linear-gradient(180deg, transparent, rgba(192, 138, 46, 0.07));
+    padding-bottom: clamp(72px, 10vw, 120px);
+  }
+
+  .bottom-cta {
+    margin: 0 auto;
+    padding: 60px 40px;
+    border: 1px solid var(--line);
+    background: var(--bg-warm);
+    position: relative;
+  }
+
+  .bottom-cta::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid var(--line-soft);
+    pointer-events: none;
+  }
+
+  .bottom-cta .eyebrow {
+    justify-content: center;
+  }
+
+  .bottom-cta h2 {
+    margin: 18px 0 18px;
+    font-style: normal;
+  }
+
+  .bottom-cta em {
+    font-style: italic;
+    color: var(--primary-deep);
+  }
+
+  .bottom-cta p {
+    max-width: 56ch;
+    margin: 0 auto 28px;
+  }
+
+  @media (max-width: 880px) {
+    .proyectos-grid { grid-template-columns: 1fr; gap: 48px; }
+  }
+</style>

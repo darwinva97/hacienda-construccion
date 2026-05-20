@@ -1,0 +1,623 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const planes = [
+  {
+    n: 'I',
+    title: 'Plan corto',
+    months: '3 meses',
+    inicial: '40%',
+    cuotas: 'cuotas mensuales iguales del 20%',
+    interes: '0%',
+    para: 'Remodelaciones pequeñas y consultorías. Acabados específicos. Ideal para quien quiere terminar pronto y empezar a usar.',
+    features: ['Sin interés financiero', 'Inicial del 40% al firmar', 'Tres cuotas iguales del 20%', 'Sin penalidad por adelanto'],
+  },
+  {
+    n: 'II',
+    title: 'Plan estándar',
+    months: '12 meses',
+    inicial: '25%',
+    cuotas: 'doce cuotas mensuales iguales',
+    interes: 'gastos administrativos 1.5%',
+    para: 'Remodelaciones integrales, ampliaciones, segundos pisos. El más solicitado por familias que están reorganizando su economía.',
+    features: ['Solo gastos administrativos', 'Inicial cómoda del 25%', 'Cronograma de obra incluido', 'Garantía estructural 10 años'],
+    highlighted: true,
+  },
+  {
+    n: 'III',
+    title: 'Plan extendido',
+    months: '24 meses',
+    inicial: '20%',
+    cuotas: 'veinticuatro cuotas mensuales iguales',
+    interes: 'tasa fija 4.5% anual',
+    para: 'Obras nuevas completas y restauraciones patrimoniales de gran escala. Para proyectos que requieren respiro financiero.',
+    features: ['Tasa fija anual del 4.5%', 'Inicial del 20%', 'Garantía hipotecaria opcional', 'Adelantos sin penalidad'],
+  },
+];
+
+const faqs = [
+  {
+    q: '¿Cobran intereses ocultos o cargos sorpresa?',
+    a: 'No. Todo está escrito en el contrato y se conversa en la primera reunión. El Plan I no tiene interés alguno. El Plan II solo cobra gastos administrativos del 1.5% del total. El Plan III tiene tasa fija anual del 4.5%, declarada y por escrito.',
+  },
+  {
+    q: '¿Qué documentos necesito para acceder a un plan?',
+    a: 'Para los Planes I y II: DNI, recibos de servicios y una breve declaración de ingresos. Para el Plan III: además, evaluación crediticia simple y garantía hipotecaria opcional. Nunca pedimos información que no usemos.',
+  },
+  {
+    q: '¿Puedo adelantar pagos sin penalidad?',
+    a: 'Sí, en los tres planes. Es algo que nos parece elemental. Si en algún mes puedes adelantar una cuota o cancelar el saldo, te ajustamos el cronograma sin cobros adicionales.',
+  },
+  {
+    q: '¿Qué pasa si la obra se demora más de lo previsto?',
+    a: 'El cronograma de pago está atado al cronograma de obra, no al calendario calendario. Si por causa nuestra hay demora, los pagos también se postergan proporcionalmente. Es parte de nuestro compromiso por escrito.',
+  },
+  {
+    q: '¿Trabajan con financiamiento bancario externo?',
+    a: 'Sí. Tenemos convenios informales con tres bancos para créditos de remodelación e hipotecarios. Si prefieres ese camino, te orientamos en el trámite. No cobramos comisión por referirte.',
+  },
+  {
+    q: '¿La inicial cubre algo específico?',
+    a: 'La inicial cubre planos, licencias, materiales de obra gruesa y primer mes de cuadrilla. Te entregamos el detalle exacto antes de firmar para que no haya zonas grises.',
+  },
+  {
+    q: '¿Qué incluye la garantía estructural de 10 años?',
+    a: 'Cubre cimentación, columnas, vigas y losas. Si aparece una falla estructural atribuible a la obra, la reparamos sin costo durante los primeros 10 años. La garantía está respaldada por póliza con compañía local.',
+  },
+];
+---
+
+<Layout title="Financiamiento · Hacienda Construcción" description="Planes de pago a crédito en 3, 12 o 24 meses para tu proyecto de construcción o remodelación. Cuotas claras, sin sorpresas.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Pago a crédito</span>
+      <h1>Construir sin apuro,<br/><em>pagar con calma.</em></h1>
+      <p class="lede">
+        Una casa no se levanta de un día para otro. Tampoco se paga así. Por eso ofrecemos tres planes de financiamiento claros, conversados de frente, sin asteriscos.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="intro-block">
+        <div>
+          <h2><em>Hablemos claro</em> sobre dinero.</h2>
+        </div>
+        <div>
+          <p>
+            Llevamos veinticinco años haciendo obra fina y conocemos el oficio: no se cobra por adelantado lo que aún no se ha hecho. Nuestros planes de pago están diseñados para que la cuota corra a la par del avance, y para que nunca te encuentres pagando una casa que todavía no existe.
+          </p>
+          <p>
+            Los tres planes que mostramos abajo son nuestra propuesta estándar. Para proyectos especiales —restauraciones patrimoniales, obras de gran escala— diseñamos esquemas a medida.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-planes">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Planes de financiamiento</span>
+        <h2><em>Tres caminos,</em> el mismo destino.</h2>
+      </div>
+
+      <div class="planes-grid">
+        {planes.map(p => (
+          <article class={`plan-card ${p.highlighted ? 'plan-highlighted' : ''}`}>
+            {p.highlighted && <span class="plan-badge">El más solicitado</span>}
+            <span class="plan-roman">{p.n}</span>
+            <h3>{p.title}</h3>
+            <div class="plan-months">{p.months}</div>
+            <p class="plan-para">{p.para}</p>
+            <div class="plan-stats">
+              <div>
+                <dt>Inicial</dt>
+                <dd>{p.inicial}</dd>
+              </div>
+              <div>
+                <dt>Cuotas</dt>
+                <dd>{p.cuotas}</dd>
+              </div>
+              <div>
+                <dt>Costo financiero</dt>
+                <dd>{p.interes}</dd>
+              </div>
+            </div>
+            <ul class="plan-features">
+              {p.features.map(f => <li>{f}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-requisitos">
+    <div class="container">
+      <div class="requisitos-grid">
+        <div>
+          <span class="eyebrow">Requisitos</span>
+          <h2><em>Lo que pedimos</em><br/>para empezar.</h2>
+        </div>
+        <ul class="dotted-list">
+          <li>DNI vigente del titular y conyuge si aplica</li>
+          <li>Recibos de servicios de los últimos tres meses</li>
+          <li>Declaración simple de ingresos (no requerimos boletas)</li>
+          <li>Visita técnica al inmueble o terreno (sin costo)</li>
+          <li>Para Plan III: evaluación crediticia ligera</li>
+          <li>Firma de contrato con cronograma detallado</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tabla">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Comparativa</span>
+        <h2><em>Los tres planes</em> de un vistazo.</h2>
+      </div>
+
+      <div class="tabla-wrap">
+        <table class="tabla-comparativa">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Plan I · Corto</th>
+              <th>Plan II · Estándar</th>
+              <th>Plan III · Extendido</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Duración</th>
+              <td>3 meses</td>
+              <td>12 meses</td>
+              <td>24 meses</td>
+            </tr>
+            <tr>
+              <th>Inicial</th>
+              <td>40%</td>
+              <td>25%</td>
+              <td>20%</td>
+            </tr>
+            <tr>
+              <th>Interés</th>
+              <td>Sin interés</td>
+              <td>Gasto admin. 1.5%</td>
+              <td>4.5% anual fijo</td>
+            </tr>
+            <tr>
+              <th>Adelantos</th>
+              <td>Sin penalidad</td>
+              <td>Sin penalidad</td>
+              <td>Sin penalidad</td>
+            </tr>
+            <tr>
+              <th>Ideal para</th>
+              <td>Remodelaciones pequeñas</td>
+              <td>Remodelación / ampliación</td>
+              <td>Obra nueva / patrimonial</td>
+            </tr>
+            <tr>
+              <th>Garantía estructural</th>
+              <td>10 años</td>
+              <td>10 años</td>
+              <td>10 años</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-faqs">
+    <div class="container section-narrow">
+      <div class="section-head">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2><em>Dudas que nos hacen</em> a menudo.</h2>
+      </div>
+
+      <div class="faqs-list">
+        {faqs.map((f, i) => (
+          <details>
+            <summary>
+              <span class="faq-num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="faq-q">{f.q}</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>{f.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-bottom-cta">
+    <div class="container section-narrow">
+      <div class="bottom-cta">
+        <span class="eyebrow">Siguiente paso</span>
+        <h2><em>¿Listo para conversar</em><br/>sobre tu plan?</h2>
+        <p>Agenda una reunión sin compromiso. En una hora ya tendrás claridad sobre alcance, plazos y el plan de pago que mejor te calza.</p>
+        <a href="/contacto" class="btn">Agendar reunión</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    padding: clamp(72px, 9vw, 120px) 0 clamp(40px, 6vw, 64px);
+  }
+
+  .page-hero h1 {
+    margin: 22px 0 22px;
+  }
+
+  .page-hero em {
+    color: var(--primary-deep);
+    font-weight: 300;
+  }
+
+  .intro-block {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .intro-block h2 {
+    font-style: normal;
+  }
+
+  .intro-block h2 em {
+    font-style: italic;
+    color: var(--primary-deep);
+    font-weight: 300;
+  }
+
+  .planes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .plan-card {
+    background: var(--bg-warm);
+    border: 1px solid var(--line);
+    padding: 40px 32px 36px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .plan-card::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--line-soft);
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  .plan-highlighted {
+    background: var(--bg);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-warm);
+  }
+
+  .plan-highlighted::before {
+    border-color: var(--primary);
+    opacity: 0.4;
+  }
+
+  .plan-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary-deep);
+    color: var(--bg);
+    font-size: 0.68rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 6px 14px;
+    z-index: 2;
+  }
+
+  .plan-roman {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+    margin-bottom: 18px;
+    letter-spacing: 0.06em;
+  }
+
+  .plan-card h3 {
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.5rem;
+    color: var(--wood);
+    margin-bottom: 6px;
+  }
+
+  .plan-months {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    color: var(--primary-deep);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .plan-para {
+    font-size: 0.95rem;
+    color: var(--ink);
+    margin-bottom: 24px;
+    min-height: 4.5em;
+  }
+
+  .plan-stats {
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+    padding: 20px 0;
+    display: grid;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .plan-stats div {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 12px;
+    align-items: baseline;
+  }
+
+  .plan-stats dt {
+    font-size: 0.66rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .plan-stats dd {
+    font-family: var(--serif);
+    color: var(--text);
+    font-size: 0.98rem;
+    margin: 0;
+  }
+
+  .plan-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0;
+    display: grid;
+    gap: 10px;
+    margin-top: auto;
+  }
+
+  .plan-features li {
+    padding-left: 22px;
+    position: relative;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  .plan-features li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 12px;
+    height: 1px;
+    background: var(--primary);
+  }
+
+  .requisitos-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .requisitos-grid h2 em {
+    font-style: italic;
+    color: var(--primary-deep);
+    font-weight: 300;
+  }
+
+  .dotted-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .dotted-list li {
+    padding-left: 26px;
+    position: relative;
+    font-size: 1rem;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line-soft);
+    padding-bottom: 14px;
+  }
+
+  .dotted-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 13px;
+    width: 14px;
+    height: 1px;
+    background: var(--primary);
+  }
+
+  .dotted-list li:last-child {
+    border-bottom: 0;
+  }
+
+  .tabla-wrap {
+    border: 1px solid var(--line);
+    padding: 6px;
+    background: var(--bg-warm);
+    overflow-x: auto;
+  }
+
+  .tabla-comparativa {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg);
+  }
+
+  .tabla-comparativa th,
+  .tabla-comparativa td {
+    padding: 16px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .tabla-comparativa thead th {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    background: var(--bg-warm);
+  }
+
+  .tabla-comparativa tbody th {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    width: 24%;
+    background: var(--bg-warm);
+  }
+
+  .tabla-comparativa td {
+    font-family: var(--serif);
+    font-size: 0.98rem;
+    color: var(--text);
+  }
+
+  .faqs-list {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .faqs-list details {
+    border-bottom: 1px solid var(--line-soft);
+    transition: background .25s;
+  }
+
+  .faqs-list details[open] {
+    background: var(--bg-warm);
+  }
+
+  .faqs-list summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 24px 0;
+    display: grid;
+    grid-template-columns: 60px 1fr 28px;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .faqs-list summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-num {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--accent);
+  }
+
+  .faq-q {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--wood);
+  }
+
+  .faq-toggle {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: var(--primary-deep);
+    text-align: center;
+    transition: transform .3s;
+  }
+
+  details[open] .faq-toggle {
+    transform: rotate(45deg);
+  }
+
+  .faq-a {
+    padding: 0 28px 28px 80px;
+  }
+
+  .faq-a p {
+    font-size: 0.98rem;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .section-bottom-cta {
+    text-align: center;
+    background: linear-gradient(180deg, transparent, rgba(192, 138, 46, 0.07));
+    padding-bottom: clamp(72px, 10vw, 120px);
+  }
+
+  .bottom-cta {
+    margin: 0 auto;
+    padding: 60px 40px;
+    border: 1px solid var(--line);
+    background: var(--bg-warm);
+    position: relative;
+  }
+
+  .bottom-cta::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid var(--line-soft);
+    pointer-events: none;
+  }
+
+  .bottom-cta .eyebrow {
+    justify-content: center;
+  }
+
+  .bottom-cta h2 {
+    margin: 18px 0 18px;
+    font-style: normal;
+  }
+
+  .bottom-cta em {
+    font-style: italic;
+    color: var(--primary-deep);
+  }
+
+  .bottom-cta p {
+    max-width: 56ch;
+    margin: 0 auto 28px;
+  }
+
+  @media (max-width: 980px) {
+    .intro-block, .requisitos-grid { grid-template-columns: 1fr; gap: 32px; }
+    .planes-grid { grid-template-columns: 1fr; gap: 32px; }
+    .faq-a { padding-left: 28px; }
+  }
+</style>

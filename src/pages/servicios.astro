@@ -1,0 +1,302 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const servicios = [
+  {
+    n: 'I',
+    title: 'Construcción de casa nueva',
+    desc: 'Diseñamos y levantamos residencias desde cero, con planos arquitectónicos firmados por el CIP y obra de calidad museística. Trabajamos con maestros de oficio y materiales seleccionados.',
+    incluye: ['Anteproyecto y planos firmados', 'Licencia municipal y trámites', 'Obra gruesa estructural certificada', 'Acabados según especificación', 'Garantía estructural de 10 años'],
+    tiempo: '8 a 14 meses según m²',
+  },
+  {
+    n: 'II',
+    title: 'Restauración patrimonial',
+    desc: 'Recuperamos casonas republicanas, casas de adobe, quintas y haciendas con respeto a la materialidad original. Coordinamos con el Ministerio de Cultura cuando corresponde.',
+    incluye: ['Diagnóstico estructural y patológico', 'Recuperación de muros de adobe y quincha', 'Restauración de balcones y rejería', 'Pisos originales: ladrillo, baldosa, madera', 'Coordinación con Cultura si aplica'],
+    tiempo: '10 a 24 meses según estado',
+  },
+  {
+    n: 'III',
+    title: 'Remodelación integral',
+    desc: 'Renovamos espacios completos sin perder el carácter de la casa. Especialmente útil para residencias de los años 50 a 90 que necesitan adaptarse a la vida actual.',
+    incluye: ['Replanteo de distribución interior', 'Instalaciones eléctricas y sanitarias', 'Cocinas y baños con acabados nobles', 'Pisos, carpintería y herrería', 'Pintura y trabajos finos'],
+    tiempo: '3 a 7 meses según alcance',
+  },
+  {
+    n: 'IV',
+    title: 'Ampliaciones y segundos pisos',
+    desc: 'Construimos sobre lo existente con criterio. Estudio de cargas, refuerzo estructural si es necesario y diseño que conversa con la casa original sin caer en pastiches.',
+    incluye: ['Estudio de cargas y refuerzo', 'Diseño armónico con lo existente', 'Mínima interrupción al uso', 'Planos y licencia de ampliación', 'Acabados a juego con la casa'],
+    tiempo: '4 a 9 meses según área',
+  },
+  {
+    n: 'V',
+    title: 'Acabados artesanales',
+    desc: 'Trabajos finos a cargo de maestros con décadas de práctica: tarrajeos a la cal, pisos de madera ensamblada, mayólica artesanal, herrería forjada, tallado en madera.',
+    incluye: ['Tarrajeo a la cal y pulido', 'Pisos de madera ensamblada', 'Mayólica de Aranjuez y artesanal', 'Herrería forjada a la antigua', 'Carpintería de cedro y caoba'],
+    tiempo: 'Variable según pieza',
+  },
+  {
+    n: 'VI',
+    title: 'Consultoría arquitectónica',
+    desc: 'Para quienes ya tienen un terreno, una idea o una casa heredada. Asesoría profesional con criterio, sin compromiso de contratarnos para la obra. También peritajes y segundas opiniones.',
+    incluye: ['Visita técnica con arquitecto', 'Informe escrito con recomendaciones', 'Anteproyecto si corresponde', 'Estimado de inversión orientativo', 'Peritajes y segundas opiniones'],
+    tiempo: '2 a 4 semanas',
+  },
+];
+---
+
+<Layout title="Servicios · Hacienda Construcción" description="Seis servicios de construcción, restauración y remodelación a cargo de un estudio peruano con 25 años de oficio.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Servicios</span>
+      <h1>Seis oficios <em>bajo un mismo techo.</em></h1>
+      <p class="lede">
+        Desde el primer ladrillo hasta el último detalle de cornisa. Cada servicio que ofrecemos lleva veinticinco años de afinarse en obra real, no en presentación.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <ul class="servicios-list">
+        {servicios.map((s, i) => (
+          <li class="servicio-row">
+            <div class="servicio-marker">
+              <span class="servicio-roman">{s.n}</span>
+              <span class="servicio-line" aria-hidden="true"></span>
+            </div>
+            <div class="servicio-body">
+              <h2>{s.title}</h2>
+              <p class="servicio-desc">{s.desc}</p>
+              <div class="servicio-meta">
+                <div>
+                  <h4>Qué incluye</h4>
+                  <ul class="dotted-list">
+                    {s.incluye.map(item => <li>{item}</li>)}
+                  </ul>
+                </div>
+                <div>
+                  <h4>Tiempo estimado</h4>
+                  <p class="servicio-time">{s.tiempo}</p>
+                  <a href="/contacto" class="btn-arrow">
+                    Solicitar visita técnica
+                    <svg width="14" height="10" viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5h18m0 0L14 1m4 4l-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-bottom-cta">
+    <div class="container section-narrow">
+      <div class="bottom-cta">
+        <span class="eyebrow">Algo a medida</span>
+        <h2><em>¿Tu proyecto no entra</em><br/>en ninguna de estas casillas?</h2>
+        <p>Conversemos. Cada obra empieza con una visita y una conversación honesta sobre alcance, plazos y presupuesto. No cobramos la primera visita.</p>
+        <a href="/contacto" class="btn">Agendar una visita</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    padding: clamp(72px, 9vw, 120px) 0 clamp(40px, 6vw, 64px);
+  }
+
+  .page-hero h1 {
+    margin: 22px 0 22px;
+  }
+
+  .page-hero em {
+    color: var(--primary-deep);
+    font-weight: 300;
+  }
+
+  .servicios-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 64px;
+  }
+
+  .servicio-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 36px;
+    border-top: 1px solid var(--line);
+    padding-top: 48px;
+    position: relative;
+  }
+
+  .servicio-row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 4px;
+    height: 1px;
+    background: var(--line-soft);
+  }
+
+  .servicio-row:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .servicio-row:first-child::before {
+    display: none;
+  }
+
+  .servicio-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .servicio-roman {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+
+  .servicio-line {
+    flex: 1;
+    width: 1px;
+    background: var(--line-soft);
+    min-height: 60px;
+  }
+
+  .servicio-body h2 {
+    font-style: italic;
+    font-weight: 300;
+    margin-bottom: 18px;
+  }
+
+  .servicio-desc {
+    font-size: 1.05rem;
+    color: var(--ink);
+    margin-bottom: 32px;
+    max-width: 68ch;
+  }
+
+  .servicio-meta {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    background: var(--bg-warm);
+    border: 1px solid var(--line-soft);
+    padding: 32px 32px;
+    position: relative;
+  }
+
+  .servicio-meta::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 1px solid var(--line-soft);
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  .servicio-meta h4 {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+
+  .dotted-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .dotted-list li {
+    padding-left: 22px;
+    position: relative;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .dotted-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 12px;
+    height: 1px;
+    background: var(--primary);
+  }
+
+  .servicio-time {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--wood);
+    margin-bottom: 24px;
+  }
+
+  .section-bottom-cta {
+    text-align: center;
+    background: linear-gradient(180deg, transparent, rgba(192, 138, 46, 0.07));
+    padding-bottom: clamp(72px, 10vw, 120px);
+  }
+
+  .bottom-cta {
+    margin: 0 auto;
+    padding: 60px 40px;
+    border: 1px solid var(--line);
+    background: var(--bg-warm);
+    position: relative;
+  }
+
+  .bottom-cta::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid var(--line-soft);
+    pointer-events: none;
+  }
+
+  .bottom-cta .eyebrow {
+    justify-content: center;
+  }
+
+  .bottom-cta h2 {
+    margin: 18px 0 18px;
+    font-style: normal;
+  }
+
+  .bottom-cta em {
+    font-style: italic;
+    color: var(--primary-deep);
+  }
+
+  .bottom-cta p {
+    max-width: 56ch;
+    margin: 0 auto 28px;
+  }
+
+  @media (max-width: 880px) {
+    .servicio-row { grid-template-columns: 1fr; gap: 16px; }
+    .servicio-marker { flex-direction: row; align-items: center; }
+    .servicio-line { display: none; }
+    .servicio-meta { grid-template-columns: 1fr; gap: 28px; }
+  }
+</style>
